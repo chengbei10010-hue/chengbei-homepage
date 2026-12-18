@@ -465,10 +465,10 @@
       footer {
         margin-top: 96px; border-top: 2px solid var(--ink);
         /* extra bottom room so the floating player never covers the footer */
-        padding: 36px 0 calc(184px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        padding: 36px 0 calc(284px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
       }
 
-      /* ---------- floating music player (NetEase official embed) ---------- */
+      /* ---------- floating music player (YouTube official MV embed) ---------- */
       .music-player {
         position: fixed; right: 20px; z-index: 55;
         bottom: calc(20px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
@@ -517,9 +517,12 @@
       .mp-frame {
         margin-top: 9px; line-height: 0;
         border: 1px solid var(--line); border-radius: 10px;
-        overflow: hidden; background: #fff;
+        overflow: hidden; background: #000;
       }
-      .mp-frame iframe { display: block; width: 100%; height: 86px; border: 0; }
+      .mp-frame iframe {
+        display: block; width: 100%; height: auto;
+        aspect-ratio: 16 / 9; border: 0;
+      }
       /* collapsed: shrink to a pill; the iframe stays loaded so playback continues */
       .music-player.collapsed { width: auto; padding-bottom: 10px; }
       .music-player.collapsed .mp-sub { display: none; }
@@ -902,25 +905,23 @@
       </div>
     </footer>
 
-    <!-- ===== 背景音乐：网易云官方外链播放器（auto=1 尝试自动播放，被浏览器拦截时点播放键即可） ===== -->
+    <!-- ===== 背景音乐：YouTube 官方 MV 嵌入（点播放键即可播放） ===== -->
     <div class="music-player" id="musicPlayer">
       <div class="mp-head">
         <span class="mp-disc" aria-hidden="true"></span>
         <div class="mp-meta">
           <div class="mp-title">珊瑚海</div>
-          <div class="mp-sub">周杰伦 / 梁心颐 · 网易云音乐</div>
+          <div class="mp-sub">周杰伦 · 官方MV</div>
         </div>
         <button class="mp-toggle" id="mpToggle" type="button" aria-expanded="true" aria-controls="mpFrame">收起</button>
       </div>
       <div class="mp-frame" id="mpFrame">
         <iframe
-          title="网易云音乐播放器：珊瑚海 — 周杰伦 / 梁心颐"
-          src="https://music.163.com/outchain/player?type=2&id=185920&auto=1&height=66"
-          allow="autoplay"
-          frameborder="no"
-          border="0"
-          marginwidth="0"
-          marginheight="0"></iframe>
+          title="珊瑚海 — 周杰伦 · 官方MV"
+          src="https://www.youtube-nocookie.com/embed/kYhh1PpsOg4?rel=0"
+          allow="accelerometer; autoplay; encrypted-media; picture-in-picture"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen></iframe>
       </div>
     </div>
 
